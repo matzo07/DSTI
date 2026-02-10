@@ -1,0 +1,50 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h1>Forum : {{ nom_matiere }}</h1>
+    <a href="/" class="btn btn-secondary">Retour</a>
+</div>
+
+<div class="card mb-5 shadow-sm">
+    <div class="card-body">
+        <h5 class="card-title">Poser une nouvelle question anonyme</h5>
+        <form method="POST">
+            <textarea name="content" class="form-control mb-2" rows="2" placeholder="Ex: Je ne comprends le..." required></textarea>
+            <button type="submit" class="btn btn-primary">Publier</button>
+        </form>
+    </div>
+</div>
+
+<hr>
+
+<div class="mt-4">
+    {% for item in discussions %}
+        <div class="card card-question mb-2">
+            <div class="card-body">
+                <p class="mb-1 fw-bold">Question ({{ item.question[4] }}) :</p>
+                <p class="card-text fs-5">{{ item.question[2] }}</p>
+            </div>
+        </div>
+
+        {% for rep in item.reponses %}
+            <div class="card card-reponse mb-2 bg-light">
+                <div class="card-body py-2">
+                    <small class="text-muted">{{ rep[4] }}</small>
+                    <p class="mb-0">{{ rep[2] }}</p>
+                </div>
+            </div>
+        {% endfor %}
+
+        <div class="ms-5 mb-5">
+            <form method="POST" class="d-flex gap-2">
+                <input type="hidden" name="parent_id" value="{{ item.question[0] }}">
+                <input type="text" name="content" class="form-control form-control-sm" placeholder="Répondre à cette question..." required>
+                <button type="submit" class="btn btn-sm btn-success">Répondre</button>
+            </form>
+        </div>
+    {% else %}
+        <p class="text-center text-muted">Aucune question pour le moment. Soyez le premier !</p>
+    {% endfor %}
+</div>
+{% endblock %}
