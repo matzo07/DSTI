@@ -22,7 +22,6 @@ def get_db_connection():
 def init_db():
     conn = get_db_connection()
     c = conn.cursor()
-    # Note : SERIAL remplace AUTOINCREMENT en PostgreSQL
     c.execute('''CREATE TABLE IF NOT EXISTS posts
                  (id SERIAL PRIMARY KEY,
                   matiere TEXT,
@@ -32,10 +31,11 @@ def init_db():
     conn.commit()
     conn.close()
 
-# On ne lance init_db() que si on est sûr d'être connecté, on verra ça plus tard
-
-# Initialiser la DB au lancement
-init_db()
+try:
+    init_db()
+    print("Base de données vérifiée/initialisée avec succès.")
+except Exception as e:
+    print(f"Erreur lors de l'initialisation de la DB : {e}")
 
 
 @app.route('/')
@@ -79,4 +79,5 @@ def matiere(slug):
 
 
 if __name__ == '__main__':
+
     app.run(debug=True, host='0.0.0.0', port=5000)
